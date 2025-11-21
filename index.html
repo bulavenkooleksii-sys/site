@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Елементи HTML і CSS</title>
+  <style>
+    /* ======= КНОПКА ======= */
+    button {
+      top: 50%;
+      background-color: black;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 15px;
+      min-height: 30px;
+      min-width: 120px;
+    }
+
+    button:active {
+      background-color: orange;
+    }
+
+    /* ======= КАРТИНКА З ПІДПИСОМ ======= */
+    div.polaroid {
+      width: 30%;
+      background-color: white;
+      box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2),
+                  0 6px 20px 0 rgba(0, 0, 0, 0.19);
+      margin-bottom: 25px;
+    }
+
+    div.polaroid:hover {
+      opacity: 0.8;
+    }
+
+    div.container {
+      text-align: center;
+      padding: 10px 20px;
+    }
+
+    /* ======= КАРТИНКА ЗІ СПЛИВАЮЧИМ ПІДПИСОМ ======= */
+    .avatar_container {
+      position: relative;
+      width: 400px;
+    }
+
+    .image {
+      opacity: 1;
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: 0.5s ease;
+      backface-visibility: hidden;
+    }
+
+    .middle {
+      transition: 0.5s ease;
+      opacity: 0;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .avatar_container:hover .image {
+      opacity: 0.3;
+    }
+
+    .avatar_container:hover .middle {
+      opacity: 1;
+    }
+
+    .text {
+      background-color: #4CAF50;
+      color: white;
+      font-size: 16px;
+      padding: 16px 32px;
+    }
+
+    /* ======= ЕФЕКТ ВІДЗЕРКАЛЕННЯ ======= */
+    .paris:hover {
+      transform: scaleX(-1);
+    }
+
+    /* ======= КАРТИНКИ В ТАБЛИЦІ ======= */
+    .capitals {
+      width: 100%;
+      height: auto;
+    }
+
+    .capitals:hover {
+      animation: scale_animation 2s;
+      animation-fill-mode: forwards;
+    }
+
+    @keyframes scale_animation {
+      from { transform: scale(1); }
+      to { transform: scale(2); }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Елемент кнопка:</h2>
+  <button>Click me!</button>
+
+  <h2>Елемент "картинка з підписом":</h2>
+  <div class="polaroid">
+    <img src="img/img_5terre.jpg" alt="5 Terre" style="width:100%">
+    <div class="container">
+      <p>Cinque Terre</p>
+    </div>
+  </div>
+
+  <div class="polaroid">
+    <img src="img/lights600x400.jpg" alt="Northern Lights" style="width:100%">
+    <div class="container">
+      <p>Northern Lights</p>
+    </div>
+  </div>
+
+  <h2>Елемент "картинка зі спливаючим підписом":</h2>
+  <div class="avatar_container">
+    <img src="img/img_avatar.png" alt="Avatar" class="image" style="width:100%">
+    <div class="middle">
+      <div class="text">John Doe</div>
+    </div>
+  </div>
+
+  <h2>Елемент "картинка Париж з віддзеркаленням":</h2>
+  <img class="paris" src="img/paris.jpg" style="width:300px">
+
+  <h2>Картинки в таблиці:</h2>
+  <table>
+    <tr>
+      <td><img class="capitals" src="img/capitals/Amsterdam.jpg"></td>
+      <td><img class="capitals" src="img/capitals/Berlin.jpg"></td>
+      <td><img class="capitals" src="img/capitals/Helsinki.jpg"></td>
+      <td><img class="capitals" src="img/capitals/Lisbon.jpg"></td>
+    </tr>
+  </table>
+
+</body>
+</html>
